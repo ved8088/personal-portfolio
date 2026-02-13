@@ -1,7 +1,25 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import {Navbar,Container, Nav,NavDropdown } from "react-bootstrap";
 
 export const NavBar = () =>{
+    const[activeLink, setActiveLink] = useState('home');
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(()=>{
+
+        const onScroll = () =>{
+            if(window.scrollY  > 50 ){
+                setScrolled(true);
+            }else{
+                setScrolled(false);
+            }
+        }
+
+        window.addEventListener("scroll",onScroll);
+
+    }, [])
+
+
     return(
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container>
